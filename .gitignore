@@ -1,0 +1,7 @@
+# Skill proprietária local (não subir para o repositório)
+.agents/skills/site-cinematografico/
+
+# Arquivos brutos de produção de mídia (não precisam subir no deploy)
+fonte/
+brief.json
+

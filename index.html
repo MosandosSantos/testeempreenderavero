@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>document.documentElement.classList.add("js");</script>
+    <link rel="preload" as="image" href="assets/video/poster.jpg" />
     <title>Método Empreender À Vero — 3 Fases, IA SophIA &amp; Ecossistema Completo</title>
     <meta
       name="description"
@@ -86,8 +88,12 @@
         --hairline: rgba(53, 53, 50, 0.12);
       }
 
+      html,
       body {
-        overflow-x: hidden;
+        overflow-x: clip;
+      }
+
+      body {
         background-color: var(--marfim);
         color: var(--grafite);
       }
@@ -199,11 +205,188 @@
         outline-offset: 3px;
       }
 
+      /* ── Navbar editorial com contraste garantido sobre vídeo e seções escuras ── */
+      #site-header {
+        background-color: rgba(248, 245, 238, 0.97);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(20, 62, 50, 0.14);
+        box-shadow: 0 6px 24px -10px rgba(14, 30, 25, 0.18);
+      }
+      #site-header .nav-link {
+        color: var(--grafite);
+        position: relative;
+        white-space: nowrap;
+        padding: 0.35rem 0.15rem;
+        transition: color 0.18s ease;
+      }
+      #site-header .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1.5px;
+        background-color: var(--verde);
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #site-header .nav-link:hover,
+      #site-header .nav-link:focus-visible {
+        color: var(--verde);
+      }
+      #site-header .nav-link:hover::after,
+      #site-header .nav-link:focus-visible::after {
+        transform: scaleX(1);
+      }
+      #phase-hud {
+        background-color: rgba(252, 251, 248, 0.97);
+        border: 1px solid rgba(20, 62, 50, 0.18);
+        box-shadow: 0 18px 40px -12px rgba(14, 30, 25, 0.32);
+      }
+
+      /* ── 1ª Dobra Cinematográfica (vídeo em reprodução automática) ── */
+      .cine {
+        position: relative;
+        height: calc(100svh - 80px);
+        min-height: 560px;
+        background-color: #0e1e19;
+        overflow: hidden;
+      }
+      .cine-palco {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: #0e1e19;
+      }
+      .cine-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .cine-sombra {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .cine-sombra--topo {
+        background: linear-gradient(to bottom, rgba(14, 30, 25, 0.65), transparent 22%);
+      }
+      .cine-sombra--base {
+        background: linear-gradient(to top, rgba(14, 30, 25, 0.88) 0%, rgba(14, 30, 25, 0.38) 26%, transparent 50%);
+      }
+      .cine-sombra--esquerda {
+        background: linear-gradient(to right, rgba(14, 30, 25, 0.84) 0%, rgba(14, 30, 25, 0.42) 44%, transparent 68%);
+      }
+      .cine-sombra--direita {
+        background: linear-gradient(to left, rgba(14, 30, 25, 0.84) 0%, rgba(14, 30, 25, 0.42) 44%, transparent 68%);
+        opacity: 0;
+      }
+      .cine[data-lado="direita"] .cine-sombra--esquerda {
+        opacity: 0;
+      }
+      .cine[data-lado="direita"] .cine-sombra--direita {
+        opacity: 1;
+      }
+      .cine[data-lado="limpo"] .cine-sombra--esquerda,
+      .cine[data-lado="limpo"] .cine-sombra--direita {
+        opacity: 0;
+      }
+      .momento {
+        position: absolute;
+        left: clamp(20px, 5vw, 64px);
+        bottom: clamp(44px, 10svh, 104px);
+        width: min(640px, calc(100% - 2 * clamp(20px, 5vw, 64px)));
+      }
+      .momento--direita {
+        left: auto;
+        right: clamp(20px, 5vw, 64px);
+      }
+      html:not(.js) .momento ~ .momento {
+        display: none;
+      }
+      .js .momento {
+        opacity: 0;
+        transform: translateY(14px);
+        pointer-events: none;
+        transition:
+          opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .js .momento.ativo {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
+      .cine-progresso-trilha {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 3px;
+        background: rgba(248, 245, 238, 0.16);
+        z-index: 10;
+      }
+      .cine-progresso-barra {
+        height: 100%;
+        width: 100%;
+        background: linear-gradient(90deg, var(--dourado), var(--terracota));
+        transform-origin: left center;
+        transform: scaleX(0);
+      }
+      .cine-controle {
+        position: absolute;
+        right: clamp(16px, 3vw, 32px);
+        bottom: clamp(16px, 3svh, 28px);
+        z-index: 15;
+      }
+      @media (max-width: 760px) {
+        .cine {
+          height: calc(100svh - 64px);
+          min-height: 540px;
+        }
+        .cine-video {
+          object-position: 64% center;
+        }
+        .momento,
+        .momento--direita {
+          left: 20px;
+          right: 20px;
+          width: auto;
+          bottom: 64px;
+        }
+        .cine-controle {
+          top: 14px;
+          bottom: auto;
+          right: 16px;
+        }
+        .cine-sombra--esquerda,
+        .cine-sombra--direita {
+          opacity: 0 !important;
+        }
+        .cine-sombra--base {
+          background: linear-gradient(to top, rgba(14, 30, 25, 0.94) 0%, rgba(14, 30, 25, 0.72) 48%, transparent 78%);
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         .btn-ed,
         .card-ed,
         .ed-toggle-thumb {
           transition: none !important;
+        }
+        .js .momento--primeiro {
+          opacity: 1;
+          transform: none;
+          pointer-events: auto;
+        }
+        .momento ~ .momento {
+          display: none;
         }
       }
     </style>
@@ -235,154 +418,292 @@
     <aside
       id="phase-hud"
       aria-label="Navegação rápida do método"
-      class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden md:flex items-center gap-1 whitespace-nowrap bg-marfimCard/95 backdrop-blur-md border border-grafite/12 rounded-full p-1.5 shadow-editorial-lg opacity-0 pointer-events-none translate-y-6"
+      class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden md:flex items-center gap-1 whitespace-nowrap backdrop-blur-md rounded-full p-1.5 opacity-0 pointer-events-none translate-y-6"
     >
       <a
         href="#fase-1"
         data-hud-link="fase-1"
-        class="hud-pill text-xs font-medium text-grafiteMuted hover:text-verde px-3 py-1.5 rounded-full transition-colors"
+        class="hud-pill text-xs font-medium text-grafite hover:text-verde px-3 py-1.5 rounded-full transition-colors"
       >
         01 · Autoconhecimento
       </a>
       <a
         href="#fase-2"
         data-hud-link="fase-2"
-        class="hud-pill text-xs font-medium text-grafiteMuted hover:text-verde px-3 py-1.5 rounded-full transition-colors"
+        class="hud-pill text-xs font-medium text-grafite hover:text-verde px-3 py-1.5 rounded-full transition-colors"
       >
         02 · Planejamento
       </a>
       <a
         href="#fase-3"
         data-hud-link="fase-3"
-        class="hud-pill text-xs font-medium text-grafiteMuted hover:text-verde px-3 py-1.5 rounded-full transition-colors"
+        class="hud-pill text-xs font-medium text-grafite hover:text-verde px-3 py-1.5 rounded-full transition-colors"
       >
         03 · Execução
       </a>
       <a
         href="#sophia"
         data-hud-link="sophia"
-        class="hud-pill text-xs font-medium text-grafiteMuted hover:text-verde px-3 py-1.5 rounded-full transition-colors"
+        class="hud-pill text-xs font-medium text-grafite hover:text-verde px-3 py-1.5 rounded-full transition-colors"
       >
         SophIA
       </a>
       <a
         href="#ecossistema"
         data-hud-link="ecossistema"
-        class="hud-pill text-xs font-medium text-grafiteMuted hover:text-verde px-3 py-1.5 rounded-full transition-colors"
+        class="hud-pill text-xs font-medium text-grafite hover:text-verde px-3 py-1.5 rounded-full transition-colors"
       >
         3 Softwares
       </a>
       <a
         href="#precos"
         data-hud-link="precos"
-        class="btn-ed bg-terracota hover:bg-terracotaDark text-marfim text-xs font-medium px-3.5 py-1.5 rounded-full ml-1"
+        class="btn-ed bg-terracotaDark hover:bg-verde text-marfim text-xs font-semibold px-4 py-1.5 rounded-full ml-1"
       >
         Preços ↗
       </a>
     </aside>
 
     <!-- =========================================================
-         HEADER EDITORIAL MINIMALISTA + HERO
+         NAVBAR EDITORIAL FIXA NO TOPO (ALTO CONTRASTE EM TODA A PÁGINA)
     ========================================================== -->
-    <div class="editorial-hero-glow flex flex-col justify-between">
-      <!-- NAVBAR EDITORIAL -->
-      <header
-        id="site-header"
-        class="sticky top-0 z-40 w-full bg-marfim/92 backdrop-blur-md border-b border-grafite/10"
-      >
-        <div class="max-w-7xl mx-auto px-5 sm:px-8">
-          <nav class="h-18 sm:h-20 py-3.5 flex items-center justify-between gap-6">
-            <!-- Marca Editorial -->
-            <a href="#" class="flex items-baseline gap-2.5 shrink-0 group">
-              <span class="font-serif text-xl sm:text-[1.4rem] font-semibold tracking-tight text-verde">
-                Empreender <span class="italic font-normal text-terracota">À Vero</span>
-              </span>
-              <span class="hidden sm:inline-block text-[10px] tracking-[0.14em] uppercase text-grafiteMuted border-l border-grafite/15 pl-2.5">
-                Método · ex-Neuroempreender
-              </span>
+    <header
+      id="site-header"
+      class="sticky top-0 z-50 w-full"
+    >
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <nav aria-label="Navegação principal" class="h-16 sm:h-20 flex items-center justify-between gap-6">
+          <!-- Marca Editorial -->
+          <a href="#" class="flex items-baseline gap-2.5 shrink-0 group">
+            <span class="font-serif text-lg sm:text-[1.45rem] font-semibold tracking-tight text-verde whitespace-nowrap">
+              Empreender <span class="italic font-normal text-terracotaDark">À Vero</span>
+            </span>
+            <span class="hidden 2xl:inline-block text-[10px] tracking-[0.14em] uppercase text-grafite/75 border-l border-grafite/25 pl-2.5 font-medium whitespace-nowrap">
+              Método · ex-Neuroempreender
+            </span>
+          </a>
+
+          <!-- Links (Desktop) -->
+          <div class="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] font-medium">
+            <a href="#beneficios" class="nav-link">O Problema</a>
+            <a href="#fase-1" class="nav-link">Fase 1</a>
+            <a href="#fase-2" class="nav-link">Fase 2</a>
+            <a href="#fase-3" class="nav-link">Fase 3</a>
+            <a href="#sophia" class="nav-link">SophIA</a>
+            <a href="#ecossistema" class="nav-link">3 Softwares</a>
+            <a href="#precos" class="nav-link">Preços</a>
+            <a href="#criadora" class="nav-link">Criadora</a>
+          </div>
+
+          <!-- Ações -->
+          <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <a
+              href="#rx-form"
+              class="hidden sm:inline-flex items-center justify-center text-[13px] font-semibold text-verde hover:bg-verde/10 border border-verde/30 rounded-full px-4 py-2 transition-colors"
+            >
+              Entrar
             </a>
+            <a
+              href="#precos"
+              class="btn-ed inline-flex items-center gap-1.5 bg-terracotaDark hover:bg-verde text-marfim text-xs sm:text-[13px] font-semibold px-4 sm:px-5 py-2.5 rounded-full shadow-editorial-sm"
+            >
+              <span>Assinar</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <button
+              type="button"
+              id="mobile-menu-toggle"
+              aria-expanded="false"
+              aria-controls="mobile-nav-menu"
+              aria-label="Abrir menu de navegação"
+              class="lg:hidden inline-flex items-center justify-center w-10 h-10 bg-white border border-verde/25 rounded-full text-verde hover:bg-verdeTint transition-colors cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-xl" id="mobile-menu-icon">menu</span>
+            </button>
+          </div>
+        </nav>
 
-            <!-- Links (Desktop) -->
-            <div class="hidden lg:flex items-center gap-5 xl:gap-6 text-[13px] font-medium text-grafiteMuted">
-              <a href="#beneficios" class="hover:text-verde transition-colors">O Problema</a>
-              <a href="#fase-1" class="hover:text-verde transition-colors">Fase 1</a>
-              <a href="#fase-2" class="hover:text-verde transition-colors">Fase 2</a>
-              <a href="#fase-3" class="hover:text-verde transition-colors">Fase 3</a>
-              <a href="#sophia" class="hover:text-verde transition-colors">SophIA</a>
-              <a href="#ecossistema" class="hover:text-verde transition-colors">3 Softwares</a>
-              <a href="#precos" class="hover:text-verde transition-colors">Preços</a>
-              <a href="#criadora" class="hover:text-verde transition-colors">Criadora</a>
-            </div>
-
-            <!-- Ações -->
-            <div class="flex items-center gap-3 shrink-0">
-              <a
-                href="#precos"
-                class="btn-ed inline-flex items-center gap-1.5 bg-terracota hover:bg-terracotaDark text-marfim text-xs sm:text-[13px] font-medium px-4 sm:px-5 py-2.5 rounded-full shadow-editorial-sm"
-              >
-                <span>Assinar</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a
-                href="#rx-form"
-                class="hidden sm:inline-flex text-[13px] font-medium text-grafite hover:text-verde px-2 py-1.5 transition-colors"
-              >
-                Entrar
-              </a>
-              <button
-                type="button"
-                id="mobile-menu-toggle"
-                aria-expanded="false"
-                aria-controls="mobile-nav-menu"
-                aria-label="Abrir menu de navegação"
-                class="lg:hidden inline-flex items-center justify-center w-10 h-10 bg-white border border-grafite/15 rounded-full text-verde hover:border-verde/40 transition-colors cursor-pointer"
-              >
-                <span class="material-symbols-outlined text-xl" id="mobile-menu-icon">menu</span>
-              </button>
-            </div>
-          </nav>
-
-          <!-- GAVETA DE NAVEGAÇÃO MOBILE -->
-          <div
-            id="mobile-nav-menu"
-            class="hidden lg:hidden pb-5 pt-2 border-t border-grafite/10"
-          >
-            <div class="grid grid-cols-2 gap-2 text-xs font-medium">
-              <a href="#beneficios" class="mobile-nav-link px-3.5 py-2.5 rounded-xl bg-white border border-grafite/10 text-grafite hover:border-verde/40">
-                O Problema
-              </a>
-              <a href="#fase-1" class="mobile-nav-link px-3.5 py-2.5 rounded-xl bg-white border border-grafite/10 text-grafite hover:border-verde/40">
-                Fase 1 · Perfil
-              </a>
-              <a href="#fase-2" class="mobile-nav-link px-3.5 py-2.5 rounded-xl bg-white border border-grafite/10 text-grafite hover:border-verde/40">
-                Fase 2 · Plano
-              </a>
-              <a href="#fase-3" class="mobile-nav-link px-3.5 py-2.5 rounded-xl bg-white border border-grafite/10 text-grafite hover:border-verde/40">
-                Fase 3 · Execução
-              </a>
-              <a href="#sophia" class="mobile-nav-link px-3.5 py-2.5 rounded-xl bg-white border border-grafite/10 text-grafite hover:border-verde/40">
-                IA SophIA
-              </a>
-              <a href="#ecossistema" class="mobile-nav-link px-3.5 py-2.5 rounded-xl bg-white border border-grafite/10 text-grafite hover:border-verde/40">
-                3 Softwares
-              </a>
-              <a href="#precos" class="mobile-nav-link px-3.5 py-2.5 rounded-xl bg-terracota text-marfim text-center">
-                Planos &amp; Preços
-              </a>
-              <a href="#criadora" class="mobile-nav-link px-3.5 py-2.5 rounded-xl bg-verde text-marfim text-center">
-                Criadora · Veronica
-              </a>
-            </div>
-            <div class="mt-3 pt-3 border-t border-grafite/10 flex items-center justify-between text-xs text-grafiteMuted">
-              <a href="#faq" class="mobile-nav-link hover:text-verde underline underline-offset-4">Ver FAQ</a>
-              <a href="#rodape" class="mobile-nav-link hover:text-verde underline underline-offset-4">Contato VPS ↗</a>
-            </div>
+        <!-- GAVETA DE NAVEGAÇÃO MOBILE -->
+        <div
+          id="mobile-nav-menu"
+          class="hidden lg:hidden pb-5 pt-3 border-t border-verde/15 bg-marfim"
+        >
+          <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+            <a href="#beneficios" class="mobile-nav-link px-3.5 py-2.5 rounded-xl bg-white border border-grafite/15 text-grafite hover:border-verde">
+              O Problema
+            </a>
+            <a href="#fase-1" class="mobile-nav-link px-3.5 py-2.5 rounded-xl bg-white border border-grafite/15 text-grafite hover:border-verde">
+              Fase 1 · Perfil
+            </a>
+            <a href="#fase-2" class="mobile-nav-link px-3.5 py-2.5 rounded-xl bg-white border border-grafite/15 text-grafite hover:border-verde">
+              Fase 2 · Plano
+            </a>
+            <a href="#fase-3" class="mobile-nav-link px-3.5 py-2.5 rounded-xl bg-white border border-grafite/15 text-grafite hover:border-verde">
+              Fase 3 · Execução
+            </a>
+            <a href="#sophia" class="mobile-nav-link px-3.5 py-2.5 rounded-xl bg-white border border-grafite/15 text-grafite hover:border-verde">
+              IA SophIA
+            </a>
+            <a href="#ecossistema" class="mobile-nav-link px-3.5 py-2.5 rounded-xl bg-white border border-grafite/15 text-grafite hover:border-verde">
+              3 Softwares
+            </a>
+            <a href="#precos" class="mobile-nav-link px-3.5 py-2.5 rounded-xl bg-terracotaDark text-marfim text-center">
+              Planos &amp; Preços
+            </a>
+            <a href="#criadora" class="mobile-nav-link px-3.5 py-2.5 rounded-xl bg-verde text-marfim text-center">
+              Criadora · Veronica
+            </a>
+          </div>
+          <div class="mt-3 pt-3 border-t border-grafite/15 flex items-center justify-between text-xs font-medium text-grafite">
+            <a href="#faq" class="mobile-nav-link hover:text-verde underline underline-offset-4">Ver FAQ</a>
+            <a href="#rodape" class="mobile-nav-link hover:text-verde underline underline-offset-4">Contato VPS ↗</a>
           </div>
         </div>
-      </header>
+      </div>
+    </header>
 
-      <!-- HERO EDITORIAL -->
-      <main id="conteudo-principal" class="w-full max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-14 lg:pt-16 lg:pb-20">
+    <!-- =========================================================
+         HERO + 2ª DOBRA (RAIO-X)
+    ========================================================== -->
+    <div class="editorial-hero-glow flex flex-col justify-between">
+
+      <!-- =========================================================
+           1ª DOBRA — ABERTURA CINEMATOGRÁFICA (VÍDEO AUTOMÁTICO)
+      ========================================================== -->
+      <section id="abertura-filme" class="cine" aria-label="Filme de abertura cinematográfico">
+        <div class="cine-palco">
+          <video
+            id="hero-video"
+            class="cine-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            poster="assets/video/poster.jpg"
+          >
+            <source src="assets/video/abertura.mp4" type="video/mp4" />
+          </video>
+          <div class="cine-sombra cine-sombra--topo"></div>
+          <div class="cine-sombra cine-sombra--esquerda"></div>
+          <div class="cine-sombra cine-sombra--direita"></div>
+          <div class="cine-sombra cine-sombra--base"></div>
+
+          <!-- Momento 1: Presente — O sonho realizado -->
+          <div class="momento momento--primeiro ativo" data-de="0" data-ate="0.16" data-lado="esquerda">
+            <p class="text-xs tracking-[0.16em] uppercase text-dourado font-medium mb-4 flex items-center gap-2.5">
+              <span class="w-6 h-px bg-dourado inline-block" aria-hidden="true"></span>
+              <span>Método Empreender À Vero</span>
+            </p>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-medium leading-[1.08] tracking-[-0.02em] text-marfim mb-5">
+              <span class="block">Todo grande sonho começa pequeno.</span>
+              <span class="block mt-1.5">
+                O que faz ele acontecer é
+                <em class="italic font-normal text-dourado">direção.</em>
+              </span>
+            </h1>
+            <p class="text-[15px] sm:text-[17px] text-marfim/85 leading-[1.68] max-w-xl mb-7">
+              Para quem quer tirar uma ideia do papel e para quem já empreende — o método que substitui o improviso por <strong class="text-marfim font-semibold">clareza, estrutura e resultado real</strong>.
+            </p>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+              <a
+                href="#rx-form"
+                class="btn-ed inline-flex items-center justify-center gap-2.5 bg-terracota hover:bg-terracotaDark text-marfim rounded-full px-7 py-3.5 font-medium text-sm sm:text-[15px] shadow-editorial"
+              >
+                <span>Fazer meu Raio-X gratuito</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a
+                href="#fase-1"
+                class="btn-ed inline-flex items-center justify-center gap-2 bg-marfim/15 hover:bg-marfim/25 text-marfim border border-marfim/40 rounded-full px-6 py-3.5 font-medium text-sm sm:text-[15px]"
+              >
+                <span>Conhecer o Método</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Momento 2: Flashback — Do primeiro passo ao plano real -->
+          <div class="momento momento--direita" data-de="0.18" data-ate="0.39" data-lado="direita">
+            <p class="text-xs tracking-[0.16em] uppercase text-dourado font-medium mb-3.5 flex items-center gap-2.5">
+              <span class="w-6 h-px bg-dourado inline-block" aria-hidden="true"></span>
+              <span>De onde você está, para onde sonha chegar</span>
+            </p>
+            <p class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-medium leading-[1.15] text-marfim mb-4">
+              Sonhar é o primeiro passo. Ter direção é o que transforma esforço em conquista.
+            </p>
+            <p class="text-sm sm:text-base text-marfim/80 leading-relaxed max-w-lg mb-6">
+              Coragem e vontade você já tem. O Método Empreender À Vero organiza o caminho — do autoconhecimento ao plano que sustenta seu negócio.
+            </p>
+            <a
+              href="#rx-form"
+              class="btn-ed inline-flex items-center justify-center gap-2.5 bg-terracota hover:bg-terracotaDark text-marfim rounded-full px-6 py-3 font-medium text-sm shadow-editorial"
+            >
+              <span>Fazer meu Raio-X gratuito</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <!-- Momento 3: Flashback — Construindo o próprio futuro -->
+          <div class="momento" data-de="0.53" data-ate="0.74" data-lado="esquerda">
+            <p class="text-xs tracking-[0.16em] uppercase text-dourado font-medium mb-3.5 flex items-center gap-2.5">
+              <span class="w-6 h-px bg-dourado inline-block" aria-hidden="true"></span>
+              <span>Método Empreender À Vero · 3 Fases + IA SophIA</span>
+            </p>
+            <p class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-medium leading-[1.15] text-marfim mb-4">
+              Você não precisa construir esse sonho sozinho.
+            </p>
+            <p class="text-sm sm:text-base text-marfim/80 leading-relaxed max-w-lg mb-6">
+              31 ferramentas práticas, orientação da IA SophIA e 3 softwares inclusos para dar estrutura a cada passo da sua jornada.
+            </p>
+            <a
+              href="#rx-form"
+              class="btn-ed inline-flex items-center justify-center gap-2.5 bg-terracota hover:bg-terracotaDark text-marfim rounded-full px-6 py-3 font-medium text-sm shadow-editorial"
+            >
+              <span>Fazer meu Raio-X gratuito</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <!-- Momento 4: Volta ao Presente — O convite para o seu sonho -->
+          <div class="momento" data-de="0.84" data-ate="1.01" data-lado="esquerda">
+            <p class="text-xs tracking-[0.16em] uppercase text-dourado font-medium mb-3.5 flex items-center gap-2.5">
+              <span class="w-6 h-px bg-dourado inline-block" aria-hidden="true"></span>
+              <span>Seu próximo capítulo começa hoje · 100% Gratuito</span>
+            </p>
+            <p class="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-medium leading-[1.15] text-marfim mb-6">
+              Qual é o sonho que você vai tirar do papel com o Empreender À Vero?
+            </p>
+            <a
+              href="#rx-form"
+              class="btn-ed inline-flex items-center justify-center gap-2.5 bg-terracota hover:bg-terracotaDark text-marfim rounded-full px-7 py-3.5 font-medium text-sm sm:text-[15px] shadow-editorial"
+            >
+              <span>Começar meu Raio-X gratuito agora</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <!-- Controle discreto de Pausar / Assistir -->
+          <button
+            type="button"
+            id="hero-video-toggle"
+            aria-label="Pausar vídeo de abertura"
+            class="cine-controle inline-flex items-center gap-1.5 bg-verde/75 hover:bg-verde text-marfim/90 border border-marfim/20 backdrop-blur-sm rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer"
+          >
+            <span class="material-symbols-outlined text-base" id="hero-video-icon">pause</span>
+            <span id="hero-video-label">Pausar</span>
+          </button>
+
+          <!-- Linha dourada de progresso do filme -->
+          <div class="cine-progresso-trilha" aria-hidden="true">
+            <div id="hero-video-bar" class="cine-progresso-barra"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           2ª DOBRA — TESE COMPLETA + FORMULÁRIO DO RAIO-X GRATUITO
+      ========================================================== -->
+      <main id="conteudo-principal" class="w-full max-w-7xl mx-auto px-5 sm:px-8 pt-14 pb-16 lg:pt-20 lg:pb-24">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <!-- COLUNA ESQUERDA: Tese Editorial & Ações -->
           <div class="lg:col-span-7">
@@ -391,13 +712,13 @@
               <span>Método Empreender À Vero · 31 Ferramentas + IA SophIA</span>
             </p>
 
-            <h1 class="hero-title font-serif text-4xl sm:text-5xl lg:text-[3.35rem] xl:text-[3.75rem] font-medium leading-[1.08] tracking-[-0.02em] text-grafite mb-6">
-              <span class="hero-line block">Você trabalha muito.</span>
+            <h2 class="hero-title font-serif text-3xl sm:text-4xl lg:text-[2.95rem] font-medium leading-[1.1] tracking-[-0.02em] text-grafite mb-6">
+              <span class="hero-line block">Comece pelo diagnóstico real.</span>
               <span class="hero-line block mt-1.5">
-                O negócio não se constrói só com
-                <em class="italic font-normal text-verde editorial-underline">trabalho.</em>
+                Estrutura completa para o negócio
+                <em class="italic font-normal text-verde editorial-underline">sustentar.</em>
               </span>
-            </h1>
+            </h2>
 
             <p class="hero-fade text-[15px] sm:text-[17px] text-grafiteMuted leading-[1.72] max-w-xl mb-8">
               Para quem já empreende e para quem está começando — no emprego, por
@@ -576,7 +897,7 @@
           <span class="hidden lg:inline text-dourado" aria-hidden="true">◆</span>
           <span class="whitespace-nowrap">Fase 3: 6 Protocolos</span>
           <span class="hidden lg:inline text-dourado" aria-hidden="true">◆</span>
-          <span class="text-terracotaDark whitespace-nowrap">finamente.finance + PocketCommerce + CronosCRM Inclusos</span>
+          <span class="text-terracotaDark sm:whitespace-nowrap text-center">finamente.finance + PocketCommerce + CronosCRM Inclusos</span>
         </div>
       </div>
     </div>
@@ -3387,23 +3708,26 @@
                 if (!link) return;
                 if (self.isActive) {
                   link.classList.add("bg-verde", "text-marfim");
-                  link.classList.remove("text-grafiteMuted");
+                  link.classList.remove("text-grafite");
                 } else {
                   link.classList.remove("bg-verde", "text-marfim");
-                  link.classList.add("text-grafiteMuted");
+                  link.classList.add("text-grafite");
                 }
               },
             });
           });
 
           mm.add("(prefers-reduced-motion: no-preference)", () => {
-            // Entrada suave do Hero (uma coreografia editorial única)
-            const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+            // Entrada suave da 2ª Dobra (Raio-X) ao chegar nela
+            const heroTl = gsap.timeline({
+              defaults: { ease: "power3.out" },
+              scrollTrigger: { trigger: "#conteudo-principal", start: "top 82%", once: true },
+            });
             heroTl
-              .from(".hero-line", { y: 20, opacity: 0, duration: 0.65, stagger: 0.1 })
-              .from(".hero-fade", { y: 14, opacity: 0, duration: 0.55, stagger: 0.08 }, "-=0.35")
-              .from(".hero-badge", { y: 10, opacity: 0, duration: 0.45, stagger: 0.06 }, "-=0.3")
-              .from(".hero-card", { y: 18, opacity: 0, duration: 0.65 }, "-=0.5");
+              .from(".hero-line", { y: 18, opacity: 0, duration: 0.6, stagger: 0.08 })
+              .from(".hero-fade", { y: 12, opacity: 0, duration: 0.5, stagger: 0.06 }, "-=0.35")
+              .from(".hero-badge", { y: 10, opacity: 0, duration: 0.45, stagger: 0.05 }, "-=0.3")
+              .from(".hero-card", { y: 16, opacity: 0, duration: 0.6 }, "-=0.45");
 
             // Contadores Sebrae
             document.querySelectorAll(".stat-card").forEach((card, i) => {
@@ -3515,5 +3839,7 @@
         }
       })();
     </script>
+    <script src="config.js"></script>
+    <script src="cine.js"></script>
   </body>
 </html>
