@@ -1,9 +1,21 @@
 // Configurações do Método Empreender À Vero.
+// Este repositório é a landing estática (design/preview). Em produção a página
+// é servida pelo Django em templates/landing/index.html do projeto EsferaEmpreender.
 window.SITE = {
   nome: "Empreender À Vero",
   whatsapp: {
     numero: "5521998357172",
     mensagem: "Olá! Quero saber mais sobre o Método Empreender À Vero.",
+  },
+  // Destinos reais na plataforma
+  raioX: {
+    url: "https://neuroempreender.com.br/#rx-form",
+  },
+  checkout: {
+    url: "https://neuroempreender.com.br/checkout/identificacao/metodo-completo/",
+  },
+  login: {
+    url: "https://neuroempreender.com.br/login/",
   },
   contato: {
     email: "contato@vpsconsultoia.com.br",

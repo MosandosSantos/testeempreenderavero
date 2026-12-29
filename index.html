@@ -474,12 +474,9 @@
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <nav aria-label="Navegação principal" class="h-16 sm:h-20 flex items-center justify-between gap-6">
           <!-- Marca Editorial -->
-          <a href="#" class="flex items-baseline gap-2.5 shrink-0 group">
+          <a href="/" class="flex items-baseline gap-2.5 shrink-0 group">
             <span class="font-serif text-lg sm:text-[1.45rem] font-semibold tracking-tight text-verde whitespace-nowrap">
               Empreender <span class="italic font-normal text-terracotaDark">À Vero</span>
-            </span>
-            <span class="hidden 2xl:inline-block text-[10px] tracking-[0.14em] uppercase text-grafite/75 border-l border-grafite/25 pl-2.5 font-medium whitespace-nowrap">
-              Método · ex-Neuroempreender
             </span>
           </a>
 
@@ -498,7 +495,7 @@
           <!-- Ações -->
           <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <a
-              href="#rx-form"
+              href="https://neuroempreender.com.br/login/"
               class="hidden sm:inline-flex items-center justify-center text-[13px] font-semibold text-verde hover:bg-verde/10 border border-verde/30 rounded-full px-4 py-2 transition-colors"
             >
               Entrar
@@ -713,7 +710,7 @@
             </p>
 
             <h2 class="hero-title font-serif text-3xl sm:text-4xl lg:text-[2.95rem] font-medium leading-[1.1] tracking-[-0.02em] text-grafite mb-6">
-              <span class="hero-line block">Comece pelo diagnóstico real.</span>
+              <span class="hero-line block">Comece pelo mapeamento real.</span>
               <span class="hero-line block mt-1.5">
                 Estrutura completa para o negócio
                 <em class="italic font-normal text-verde editorial-underline">sustentar.</em>
@@ -790,7 +787,7 @@
                   Comece seu RX gratuito agora
                 </h2>
                 <p class="text-sm text-grafiteMuted leading-relaxed mb-6">
-                  Preencha e caia direto no Raio-X Empreendedor — diagnóstico imediato da SophIA no seu e-mail.
+                  Preencha e caia direto no Raio-X Empreendedor — leitura imediata da SophIA no seu e-mail.
                 </p>
 
                 <form id="rx-lead-form" action="#" method="POST" class="space-y-4" novalidate>
@@ -826,8 +823,7 @@
 
                   <div>
                     <label for="celular" class="block text-xs font-medium text-grafite mb-1.5">
-                      Celular
-                      <span class="font-normal text-grafiteMuted">(opcional)</span>
+                      Celular <span class="text-terracota">*</span>
                     </label>
                     <input
                       type="tel"
@@ -835,9 +831,23 @@
                       name="celular"
                       autocomplete="tel"
                       maxlength="15"
+                      required
                       placeholder="(11) 98765-4321"
                       class="w-full px-4 py-3 text-sm bg-marfim/70 border border-grafite/18 rounded-xl text-grafite placeholder:text-grafiteMuted/65 focus:outline-none focus:bg-white focus:border-verde focus:ring-2 focus:ring-verde/10 transition-all"
                     />
+                  </div>
+
+                  <div class="flex items-start gap-3 p-3 rounded-xl bg-verdeTint border border-verde/15">
+                    <input
+                      type="checkbox"
+                      name="consentimento"
+                      id="consentimento"
+                      required
+                      class="mt-0.5 w-4 h-4 rounded border-grafite/30 text-verde focus:ring-verde/20 shrink-0"
+                    />
+                    <label for="consentimento" class="text-[11px] leading-relaxed text-grafiteMuted cursor-pointer select-none">
+                      Este site está em conformidade com a LGPD. Seus dados estão seguros e são usados apenas para realizar o RX Empreendedor e enviar as comunicações do Método Empreender À Vero. <span class="text-terracota">*</span>
+                    </label>
                   </div>
 
                   <p
@@ -855,25 +865,6 @@
                     <span aria-hidden="true">→</span>
                   </button>
                 </form>
-
-                <!-- Estado de sucesso dinâmico -->
-                <div
-                  id="form-success-box"
-                  role="status"
-                  aria-live="polite"
-                  class="hidden mt-4 bg-verdeTint border border-verde/25 rounded-xl p-4"
-                >
-                  <div class="flex items-start gap-3">
-                    <span class="material-symbols-outlined text-verde text-xl shrink-0">verified</span>
-                    <div>
-                      <p class="font-semibold text-sm text-verde leading-tight mb-1" id="success-title">
-                        Raio-X destravado!
-                      </p>
-                      <p class="text-xs text-grafite leading-relaxed">
-                        Seu acesso ao diagnóstico está pronto. Role abaixo para ver as 3 fases e os 3 softwares inclusos na assinatura.
-                      </p>
-                    </div>
-                  </div>
                 </div>
 
                 <!-- Rodapé de confiança -->
@@ -1188,7 +1179,7 @@
                 </h3>
 
                 <p id="p1-desc" class="text-sm text-grafiteMuted leading-relaxed mb-5">
-                  Diagnóstico inicial que mede seu momento real em 4 eixos: prontidão, clareza, rede de apoio e exposição ao risco.
+                  Mapeamento inicial que mede seu momento real em 4 eixos: prontidão, clareza, rede de apoio e exposição ao risco.
                 </p>
 
                 <!-- Dimensões medidas -->
@@ -1959,7 +1950,7 @@
                 Raio-X Empreendedor
               </h3>
               <p class="text-sm text-grafiteMuted leading-relaxed mb-6">
-                Para diagnosticar seu momento real em poucos minutos antes de decidir qualquer passo.
+                Para mapear seu momento real em poucos minutos antes de decidir qualquer passo.
               </p>
 
               <div class="bg-marfim border border-grafite/10 rounded-2xl p-5 mb-6">
@@ -2081,41 +2072,17 @@
               </div>
 
               <div>
-                <button
-                  type="button"
+                <a
                   id="checkout-cta-btn"
+                  href="https://neuroempreender.com.br/checkout/identificacao/metodo-completo/"
                   class="btn-ed w-full bg-terracota hover:bg-terracotaDark text-marfim rounded-full px-6 py-4 font-medium text-sm sm:text-[15px] shadow-editorial cursor-pointer flex items-center justify-center gap-2"
                 >
                   <span>Quero entrar no Método Empreender À Vero</span>
                   <span aria-hidden="true">→</span>
-                </button>
-
-                <!-- Confirmação interativa -->
-                <div
-                  id="checkout-feedback"
-                  role="status"
-                  aria-live="polite"
-                  class="hidden mt-4 bg-verdeTint border border-verde/25 rounded-2xl p-4 space-y-3"
-                >
-                  <p class="text-xs sm:text-sm font-medium text-grafite leading-relaxed">
-                    ✓ Condição de lançamento reservada (<span id="checkout-plan-summary" class="font-semibold text-verde">10x R$ 49,70 sem juros</span>). Finalize sua inscrição direto com a equipe VPS pelo WhatsApp:
-                  </p>
-                  <div class="flex flex-wrap items-center gap-3">
-                    <a
-                      id="checkout-whatsapp-link"
-                      href="https://wa.me/5521998357172?text=Ol%C3%A1!%20Quero%20garantir%20minha%20assinatura%20do%20M%C3%A9todo%20Empreender%20%C3%80%20Vero%20(10x%20R%24%2049%2C70%20sem%20juros)."
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn-ed inline-flex items-center gap-2 bg-verde hover:bg-verdeLight text-marfim rounded-full px-4 py-2 text-xs font-medium"
-                    >
-                      <span class="material-symbols-outlined text-base">chat</span>
-                      <span>Concluir inscrição no WhatsApp ↗</span>
-                    </a>
-                    <a href="#rx-form" class="text-xs font-medium text-verde hover:text-terracota underline underline-offset-4">
-                      Ou começar pelo Raio-X grátis ↑
-                    </a>
-                  </div>
-                </div>
+                </a>
+                <p class="text-center text-xs text-grafiteMuted mt-3">
+                  Checkout seguro · Acesso imediato às 3 fases · Garantia de 7 dias
+                </p>
 
                 <div class="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs text-grafiteMuted">
                   <span>✓ Garantia incondicional de 7 dias</span>
@@ -2315,7 +2282,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <!-- COLUNA 1: Identidade + Selo VPS -->
           <div class="lg:col-span-5 space-y-6">
-            <a href="#" class="inline-block group">
+            <a href="/" class="inline-block group">
               <span class="block font-serif text-2xl sm:text-[1.7rem] font-medium tracking-tight text-marfim">
                 Empreender <span class="italic font-normal text-dourado">À Vero</span>
               </span>
@@ -2522,7 +2489,7 @@
           </div>
 
           <a
-            href="#"
+            href="#conteudo-principal"
             class="btn-ed inline-flex items-center gap-1.5 border border-marfim/25 hover:border-dourado text-marfim hover:text-dourado rounded-full px-4 py-2 text-xs font-medium shrink-0"
           >
             <span>Voltar ao topo</span>
@@ -2725,7 +2692,7 @@
               { label: "Clareza de valor cobrado", value: 71, color: "bg-dourado" },
             ],
             output:
-              "Diagnóstico dos gatilhos financeiros que impedem você de cobrar o preço justo pelo que entrega.",
+              "Leitura dos gatilhos financeiros que impedem você de cobrar o preço justo pelo que entrega.",
           },
         ];
 
@@ -2843,7 +2810,7 @@
             cat: "financas",
             catLabel: "Finanças & Gestão",
             title: "Maturidade do Negócio",
-            desc: "Diagnóstico nos 5 pilares (estratégia, operações, finanças, marketing e pessoas) para saber exatamente onde evoluir.",
+            desc: "Mapeamento nos 5 pilares (estratégia, operações, finanças, marketing e pessoas) para saber exatamente onde evoluir.",
             deliverable: "Radar dos 5 Pilares",
             accent: "bg-douradoTint text-douradoDark",
           },
@@ -2926,17 +2893,17 @@
 
         const PRESALE_RESPONSES = [
           {
-            badge: "Diagnóstico · Cenário A",
+            badge: "Leitura · Cenário A",
             copy:
               "Você não precisa trabalhar mais horas — precisa de direção financeira e plano semanal. A Fase 2 calcula seu preço mínimo e o finamente.finance (incluso na assinatura) mantém seu caixa sob controle todo mês.",
           },
           {
-            badge: "Diagnóstico · Cenário B",
+            badge: "Leitura · Cenário B",
             copy:
               "Começar no improviso cobra caro. A Fase 1 valida sua prontidão e perfil real, a Fase 2 testa a viabilidade antes de gastar, e o PocketCommerce já coloca sua primeira oferta no ar.",
           },
           {
-            badge: "Diagnóstico · Cenário C",
+            badge: "Leitura · Cenário C",
             copy:
               "Você está deixando dinheiro na mesa por falta de sistema comercial. Com o Funil da Fase 2 + CronosCRM + PocketCommerce (inclusos na assinatura) e a Semana Essencial da Fase 3, você ganha previsibilidade.",
           },
@@ -3389,18 +3356,6 @@
             ? "à vista no Pix ou cartão · 3 softwares inclusos durante toda a assinatura"
             : "sem juros · ou R$ 497,00 à vista (menos de R$ 1,37 por dia)";
 
-          const summaryEl = document.getElementById("checkout-plan-summary");
-          const waLink = document.getElementById("checkout-whatsapp-link");
-          if (summaryEl) {
-            summaryEl.textContent = isCash ? "R$ 497,00 à vista" : "10x R$ 49,70 sem juros";
-          }
-          if (waLink) {
-            const msg = isCash
-              ? "Olá! Quero garantir minha assinatura do Método Empreender À Vero (R$ 497,00 à vista)."
-              : "Olá! Quero garantir minha assinatura do Método Empreender À Vero (10x R$ 49,70 sem juros).";
-            waLink.href = `https://wa.me/5521998357172?text=${encodeURIComponent(msg)}`;
-          }
-
           if (window.gsap) {
             gsap.fromTo(
               priceMain,
@@ -3431,56 +3386,36 @@
 
         const rxForm = document.getElementById("rx-lead-form");
         const errorMsg = document.getElementById("form-error-msg");
-        const successBox = document.getElementById("form-success-box");
         const rxCardBox = document.getElementById("rx-card-box");
 
         rxForm.addEventListener("submit", (e) => {
           e.preventDefault();
           const nome = document.getElementById("nome").value.trim();
           const email = document.getElementById("email").value.trim();
+          const celular = document.getElementById("celular").value.replace(/\D/g, "");
+          const consent = document.getElementById("consentimento");
           const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-          if (!nome || !emailValid) {
-            errorMsg.textContent = !nome
-              ? "Informe seu nome para liberar o Raio-X."
-              : "Digite um e-mail válido para receber a análise da SophIA.";
+          let erro = "";
+          if (!nome) erro = "Informe seu nome para liberar o Raio-X.";
+          else if (!emailValid) erro = "Digite um e-mail válido para receber a análise da SophIA.";
+          else if (celular.length < 10) erro = "Informe seu celular com DDD.";
+          else if (consent && !consent.checked) erro = "Marque a confirmação de privacidade para continuar.";
+
+          if (erro) {
+            errorMsg.textContent = erro;
             errorMsg.classList.remove("hidden");
             if (window.gsap) {
-              gsap.fromTo(
-                rxCardBox,
-                { x: -5 },
-                { x: 0, duration: 0.28, ease: "power2.out" }
-              );
+              gsap.fromTo(rxCardBox, { x: -5 }, { x: 0, duration: 0.28, ease: "power2.out" });
             }
             return;
           }
 
           errorMsg.classList.add("hidden");
-          document.getElementById("success-title").textContent =
-            `Boa, ${nome.split(" ")[0]}! Seu Raio-X Empreendedor está destravado.`;
-          successBox.classList.remove("hidden");
-
-          if (window.gsap) {
-            gsap.fromTo(
-              successBox,
-              { y: 8, opacity: 0 },
-              { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }
-            );
-          }
+          const rxUrl = (window.SITE && window.SITE.raioX && window.SITE.raioX.url) || "https://neuroempreender.com.br/";
+          window.location.href = rxUrl;
         });
 
-        const checkoutBtn = document.getElementById("checkout-cta-btn");
-        const checkoutFeedback = document.getElementById("checkout-feedback");
-        checkoutBtn.addEventListener("click", () => {
-          checkoutFeedback.classList.remove("hidden");
-          if (window.gsap) {
-            gsap.fromTo(
-              checkoutFeedback,
-              { y: 6, opacity: 0 },
-              { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }
-            );
-          }
-        });
 
         // =======================================================
         // 6B. FAQ ACCORDION (14 PERGUNTAS — COPY PRESERVADO)
