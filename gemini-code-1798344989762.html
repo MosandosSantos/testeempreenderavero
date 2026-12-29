@@ -1899,18 +1899,16 @@
                 class="hidden mt-3 bg-white border-[3px] border-ink rounded-xl p-4 shadow-neo-sm space-y-2.5"
               >
                 <p class="text-xs sm:text-sm font-bold text-ink leading-snug">
-                  ✓ Condição de lançamento reservada (<span id="checkout-plan-summary" class="text-neoPurple">10x R$ 49,70 sem juros</span>). Finalize sua inscrição direto com a equipe VPS pelo WhatsApp:
+                  ✓ Condição de lançamento reservada (<span id="checkout-plan-summary" class="text-neoPurple">10x R$ 49,70 sem juros</span>). Finalize sua inscrição no checkout seguro:
                 </p>
                 <div class="flex flex-wrap items-center gap-2">
                   <a
                     id="checkout-whatsapp-link"
-                    href="https://wa.me/5521998357172?text=Ol%C3%A1!%20Quero%20garantir%20minha%20assinatura%20do%20M%C3%A9todo%20Empreender%20%C3%80%20Vero%20(10x%20R%24%2049%2C70%20sem%20juros)."
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="https://neuroempreender.com.br/checkout/identificacao/metodo-completo/"
                     class="btn-neo inline-flex items-center gap-1.5 bg-neonGreen border-2 border-ink rounded-lg px-3.5 py-2 font-mono font-bold text-xs uppercase shadow-neo-sm"
                   >
-                    <span class="material-symbols-outlined text-base">chat</span>
-                    <span>Concluir inscrição no WhatsApp ↗</span>
+                    <span class="material-symbols-outlined text-base">payments</span>
+                    <span>Ir para o checkout seguro ↗</span>
                   </a>
                   <a href="#rx-form" class="font-mono text-xs font-bold underline hover:text-neoPurple px-2 py-1">
                     Ou começar pelo Raio-X grátis ↑
@@ -3251,10 +3249,7 @@
             summaryEl.textContent = isCash ? "R$ 497,00 à vista" : "10x R$ 49,70 sem juros";
           }
           if (waLink) {
-            const msg = isCash
-              ? "Olá! Quero garantir minha assinatura do Método Empreender À Vero (R$ 497,00 à vista)."
-              : "Olá! Quero garantir minha assinatura do Método Empreender À Vero (10x R$ 49,70 sem juros).";
-            waLink.href = `https://wa.me/5521998357172?text=${encodeURIComponent(msg)}`;
+            waLink.href = "https://neuroempreender.com.br/checkout/identificacao/metodo-completo/";
           }
 
           if (window.gsap) {
@@ -3368,17 +3363,9 @@
         });
 
         const checkoutBtn = document.getElementById("checkout-cta-btn");
-        const checkoutFeedback = document.getElementById("checkout-feedback");
         checkoutBtn.addEventListener("click", () => {
-          checkoutFeedback.classList.remove("hidden");
           spawnBrutalistBurst(checkoutBtn);
-          if (window.gsap) {
-            gsap.fromTo(
-              checkoutFeedback,
-              { y: 8, opacity: 0 },
-              { y: 0, opacity: 1, duration: 0.32, ease: "back.out(1.6)" }
-            );
-          }
+          window.location.href = "https://neuroempreender.com.br/checkout/identificacao/metodo-completo/";
         });
 
         const FAQ_ITEMS = [
