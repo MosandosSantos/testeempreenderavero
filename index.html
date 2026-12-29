@@ -3718,16 +3718,130 @@
           });
 
           mm.add("(prefers-reduced-motion: no-preference)", () => {
+            const revelar = (alvo, trigger, extra = {}) => {
+              const els = gsap.utils.toArray(alvo);
+              if (!els.length) return;
+              const trig = typeof trigger === "string" ? document.querySelector(trigger) : trigger;
+              if (!trig) return;
+              const { start = "top 86%", ...tweenVars } = extra;
+              gsap.from(els, {
+                y: 36,
+                opacity: 0,
+                duration: 0.78,
+                ease: "power3.out",
+                clearProps: "transform,opacity",
+                ...tweenVars,
+                scrollTrigger: {
+                  trigger: trig,
+                  start,
+                  once: true,
+                },
+              });
+            };
+
             // Entrada suave da 2ª Dobra (Raio-X) ao chegar nela
             const heroTl = gsap.timeline({
-              defaults: { ease: "power3.out" },
-              scrollTrigger: { trigger: "#conteudo-principal", start: "top 82%", once: true },
+              defaults: { ease: "power3.out", clearProps: "transform,opacity" },
+              scrollTrigger: { trigger: "#conteudo-principal", start: "top 84%", once: true },
             });
             heroTl
-              .from(".hero-line", { y: 18, opacity: 0, duration: 0.6, stagger: 0.08 })
-              .from(".hero-fade", { y: 12, opacity: 0, duration: 0.5, stagger: 0.06 }, "-=0.35")
-              .from(".hero-badge", { y: 10, opacity: 0, duration: 0.45, stagger: 0.05 }, "-=0.3")
-              .from(".hero-card", { y: 16, opacity: 0, duration: 0.6 }, "-=0.45");
+              .from(".hero-line", { y: 24, opacity: 0, duration: 0.65, stagger: 0.09 })
+              .from(".hero-fade", { y: 18, opacity: 0, duration: 0.55, stagger: 0.07 }, "-=0.35")
+              .from(".hero-badge", { y: 14, opacity: 0, duration: 0.5, stagger: 0.06 }, "-=0.3")
+              .from(".hero-card", { y: 28, scale: 0.98, opacity: 0, duration: 0.7 }, "-=0.45");
+
+            // Todos os cabeçalhos de seção sobem suavemente
+            gsap.utils.toArray(".reveal-head").forEach((head) => {
+              revelar(head, head, { y: 34, duration: 0.8 });
+            });
+
+            // O Problema Real: 3 pilares + faixa Sebrae
+            revelar(".pain-card", ".pain-grid", { y: 44, scale: 0.97, stagger: 0.12, duration: 0.8 });
+            revelar(".stats-grid", ".stats-grid", { y: 30, duration: 0.75 });
+
+            // Fase 1: grade dos 10 testes + inspetor
+            revelar("#phase1-grid > *", "#phase1-grid", { y: 24, stagger: 0.04, duration: 0.6 });
+            revelar("#phase1-inspector", "#phase1-inspector", { y: 36, scale: 0.98, duration: 0.8 });
+
+            // Fase 2: grade de ferramentas
+            revelar("#phase2-grid .p2-card", "#phase2-grid", {
+              y: 30,
+              stagger: { amount: 0.42, from: "start" },
+              duration: 0.68,
+            });
+
+            // Fase 3: protocolos entrando nas laterais da linha dourada
+            gsap.utils.toArray("#phase3-grid .p3-card").forEach((card, idx) => {
+              revelar(card, card, {
+                x: idx % 2 === 0 ? -20 : 20,
+                y: 26,
+                duration: 0.75,
+                start: "top 88%",
+              });
+            });
+
+            // IA SophIA: painel interativo
+            revelar("#sophia-panel", "#sophia-panel", {
+              y: 42,
+              scale: 0.97,
+              duration: 0.85,
+              ease: "expo.out",
+            });
+
+            // 3 Softwares Inclusos (bloco escuro)
+            revelar("#ecossistema .eco-card", "#ecossistema .eco-card", {
+              y: 48,
+              scale: 0.96,
+              stagger: 0.14,
+              duration: 0.85,
+              ease: "expo.out",
+            });
+
+            // Diagnóstico pré-venda
+            revelar("#presale-options .presale-btn", "#presale-options", {
+              y: 32,
+              stagger: 0.1,
+              duration: 0.72,
+            });
+
+            // Planos e Preços
+            revelar("#precos article", "#precos article", {
+              y: 44,
+              scale: 0.97,
+              stagger: 0.14,
+              duration: 0.85,
+              ease: "expo.out",
+            });
+
+            // Perguntas frequentes
+            revelar("#faq-grid .faq-item", "#faq-grid", {
+              y: 22,
+              stagger: 0.06,
+              duration: 0.65,
+            });
+
+            // Criadora (Veronica Pereira): retrato + 4 pilares
+            revelar(".founder-card", ".founder-card", {
+              y: 40,
+              scale: 0.96,
+              duration: 0.9,
+              ease: "expo.out",
+            });
+            revelar(".founder-pillar", ".founder-pillar", {
+              y: 24,
+              stagger: 0.08,
+              duration: 0.68,
+            });
+
+            // Rodapé
+            revelar("#rodape .grid > div", "#rodape", {
+              y: 26,
+              stagger: 0.1,
+              duration: 0.72,
+              start: "top 92%",
+            });
+
+            window.addEventListener("load", () => ScrollTrigger.refresh());
 
             // Contadores Sebrae
             document.querySelectorAll(".stat-card").forEach((card, i) => {
